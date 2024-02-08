@@ -6,7 +6,7 @@ I raised an issue regarding the addition of a delivery date column. This was the
 
 # **Containerization with Docker**
 ## **Containerization Process**
-1. Dockerfile was created in the same working directory as the project. **
+**1. Dockerfile was created in the same working directory as the project**
 <img width="1101" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/473959af-0948-444f-8131-6e315b10091d">
 
 This Dockerfile included installing the ODBC driver and necessary dependencies that allow the web application to connect to the Azure SQL Database in the backend, and thus retrieve the orders data.
