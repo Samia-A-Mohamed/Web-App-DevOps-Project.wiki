@@ -18,7 +18,7 @@ But if you are on other Linux OS or windows, you can simply run  **_docker build
 **3. Run the docker container locally**
 Again as I was using MacOS M2 chip, I ran **_docker run -p 5000:5000 --platform linux/amd64 image_name_**
 But if you are on other Linux OS or windows, you can simply run  **_docker run -p 5000:5000 image_name_**
----
+
 ****Note: Issues I faced****
 * I ran into an error when I built the image and ran the container initially: **docker: Error response from daemon: Ports are not available: exposing port TCP 0.0.0.0:5000 -> 0.0.0.0:0: listen tcp 0.0.0.0:5000: bind: address already in use.**
 * To fix this issue, I built another image, changing the app.py file: app.run(host='0.0.0.0', **port=5000**, debug=True) to app.run(host='0.0.0.0', **port=5001**, debug=True) , then the Dockerfile to Expose 5001 instead of 5000. 
