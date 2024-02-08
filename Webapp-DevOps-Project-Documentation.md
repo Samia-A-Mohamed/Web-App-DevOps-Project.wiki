@@ -12,10 +12,12 @@ I raised an issue regarding the addition of a delivery date column. This was the
 This Dockerfile included installing the ODBC driver and necessary dependencies that allow the web application to connect to the Azure SQL Database in the backend, and thus retrieve the orders data.
 
 **2. Docker image is built**
+
 As I had MacOS M2 chip, to build the image, I ran **_docker build -t image_name --no-cache --platform linux/amd64 ._**
 But if you are on other Linux OS or windows, you can simply run  **_docker build -t image_name ._**
 
 **3. Run the docker container locally**
+
 Again as I was using MacOS M2 chip, I ran **_docker run -p 5000:5000 --platform linux/amd64 image_name_**
 But if you are on other Linux OS or windows, you can simply run  **_docker run -p 5000:5000 image_name_**
 
