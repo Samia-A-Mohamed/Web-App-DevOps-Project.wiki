@@ -12,12 +12,12 @@ I raised an issue regarding the addition of a delivery date column. This was the
 This Dockerfile included installing the ODBC driver and necessary dependencies that allow the web application to connect to the Azure SQL Database in the backend, and thus retrieve the orders data.
 
 **2. Docker image is built**
-As I had MacOS M2 chip, to build the image, I ran _docker build -t image_name --no-cache --platform linux/amd64 ._
-But if you are on other Linux OS or windows, you can simply run  _docker build -t <name of the image> ._
+As I had MacOS M2 chip, to build the image, I ran **_docker build -t image_name --no-cache --platform linux/amd64 ._**
+But if you are on other Linux OS or windows, you can simply run  **_docker build -t <name of the image> ._**
 
-**3. Run the docker container locally **
-Again as I was using MacOS M2 chip, I ran _docker run -p 5000:5000 --platform linux/amd64 <name of the image>._
-But if you are on other Linux OS or windows, you can simply run  _docker run -p 5000:5000 <name of the image>._
+**3. Run the docker container locally**
+Again as I was using MacOS M2 chip, I ran **_docker run -p 5000:5000 --platform linux/amd64 <name of the image>._**
+But if you are on other Linux OS or windows, you can simply run  **_docker run -p 5000:5000 <name of the image>._**
 **Note: Issues I faced**
 * I ran into an error when I built the image and ran the container initially: **docker: Error response from daemon: Ports are not available: exposing port TCP 0.0.0.0:5000 -> 0.0.0.0:0: listen tcp 0.0.0.0:5000: bind: address already in use.**
 * To fix this issue, I built another image, changing the app.py file: app.run(host='0.0.0.0', **port=5000**, debug=True) to app.run(host='0.0.0.0', **port=5001**, debug=True) , then the Dockerfile to Expose 5001 instead of 5000. 
@@ -26,14 +26,14 @@ But if you are on other Linux OS or windows, you can simply run  _docker run -p 
 <img width="1132" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/9b151842-41f8-40ff-972b-ab434896bfa7">
 
 **4. Tag Docker image and push to Docker hub**
-* Image created was tagged using _docker tag <name of the image> <docker-hub-username>/<image-name>:<tag>_
-* Logged in using _docker login _
-* Image was then pushed to Docker hub using _docker push <username>/<image-name>:<version-tag> _
+* Image created was tagged using **_docker tag <name of the image> <docker-hub-username>/<image-name>:<tag>_**
+* Logged in using **_docker login _**
+* Image was then pushed to Docker hub using **_docker push <username>/<image-name>:<version-tag>_**
 * The Docker image should be seen on your Docker hub 
-* You can pull the image onto your local repository using docker pull <username>/<image-name>:<version-tag>
+* You can pull the image onto your local repository using _**docker pull <username>/<image-name>:<version-tag>**_
 
 ## **Image information**
-Name: webapp-devops 
-Tags: 1.0
-Instructions for use: You can pull this image created by using docker pull samiaaax/webapp-devops:1.0 and you can push using docker push samiaaax/webapp-devops:tagname
+**Name:** webapp-devops 
+**Tags:** 1.0
+**Instructions for use:** You can pull this image created by using docker pull samiaaax/webapp-devops:1.0 and you can push using docker push samiaaax/webapp-devops:tagname
 <img width="1085" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/13b96ae5-3205-4434-ad22-8ebe08f591d5">
