@@ -30,7 +30,7 @@ But if you are on other Linux OS or windows, you can simply run  **_docker run -
 
 **4. Tag Docker image and push to Docker hub**
 * Image created was tagged using **_docker tag image-name docker-hub-username/image-name:version-tag_**
-* Logged in using **_docker login _**
+* Logged in using **_docker login_**
 * Image was then pushed to Docker hub using **_docker push docker-hub-username/image-name:version-tag_**
 * The Docker image should be seen on your Docker hub 
 
