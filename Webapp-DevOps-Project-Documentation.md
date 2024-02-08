@@ -24,7 +24,7 @@ But if you are on other Linux OS or windows, you can simply run  **_docker run -
 ****Note: Issues I faced****
 * I ran into an error when I built the image and ran the container initially: **docker: Error response from daemon: Ports are not available: exposing port TCP 0.0.0.0:5000 -> 0.0.0.0:0: listen tcp 0.0.0.0:5000: bind: address already in use.**
 * To fix this issue, I built another image, changing the app.py file: app.run(host='0.0.0.0', **port=5000**, debug=True) to app.run(host='0.0.0.0', **port=5001**, debug=True) , then the Dockerfile to Expose 5001 instead of 5000. 
-* I then ran _docker run -p 5001:5001 --platform linux/amd64 <name of the image>._ and this successfully ran. 
+* I then ran **_docker run -p 5001:5001 --platform linux/amd64 <name of the image>._** and this successfully ran. 
 * To check that is worked, I opened a web browser and went to http://127.0.0.1:5001 to show the application running on a web browser. 
 <img width="1132" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/9b151842-41f8-40ff-972b-ab434896bfa7">
 
