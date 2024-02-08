@@ -1,7 +1,7 @@
 Welcome to the Web-App-DevOps-Project wiki!
 This page documents the stages of building an application that allows you to efficiently manage and track orders for a potential business. 
 
-# **Addition to code (app.py and order.html) files **
+# **Addition of delivery date column**
 I raised an issue regarding the addition of a delivery date column. This was then tackled locally by creating a branch called feature/add-delivery-date where the code changes were made. Commit was made and the changes were pushed to Github. A pull request was submitted to merge the code changes from the feature branch into the main branch. Which was then reviewed and approved. It has been determined that the delivery_date column is no longer necessary in the backend database, and so I needed to revert the changes made back. This was done by creating a new branch based from the main branch called revert-delivery-date. I reverted the changes by finding the commit hash of the specific change to revert us using git log or GitHub's commit history. I ran git revert COMMIT_HASH command to revert the changes and pushed the changes to Github. Finally, a pull request was created, approved and merged on to main branch. 
 
 # **Containerization with Docker**
