@@ -42,3 +42,42 @@ But if you are on other Linux OS or windows, you can simply run  **_docker run -
 * You can push using **_docker push samiaaax/webapp-devops:tagname_**
 
 <img width="1085" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/13b96ae5-3205-4434-ad22-8ebe08f591d5">
+
+# **Defining Networking Services with IaC**
+I have been tasked to deploy the containerized application onto a Kubernetes Cluster to ensure application scalability. To to this, I have chosen to implement infrastructure as code using Terraform. 
+
+## **Creating a Terraform Project and Module**
+I created a Terraform project that will serve as the foundation for provisioning an Azure Kubernetes Service (AKS) cluster using infrastructure as code (IaC). The project was organized into two Terraform modules: one for provisioning the necessary Azure Networking Services (networking-module) for an AKS cluster and one for provisioning the Kubernetes cluster itself (aks-cluster-module). 
+
+## **Defining the Networking Module Input Variables**
+Inside the networking module directory, the following input variables were defined in a variables.tf file.  
+* **A resource_group_name** variable that will represent the name of the Azure Resource Group where the networking resources will be deployed in. 
+* **A location variable** that specifies the Azure region where the networking resources will be deployed to. 
+* **A vnet_address_space variable** that specifies the address space for the Virtual Network (VNet)
+<img width="916" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e6b68e63-ec6e-4a43-bb5d-8a417e47c3ed">
+
+## **Defining Networking Resources and NSG rules**
+Within the networking module's main.tf configuration file, the following networking resources for an AKS cluster are defined: 
+* **Azure Resource Group:** Named this by resource by referencing the resource_group_name variable created variables.tf file 
+* **Virtual Network (VNet):** aks-vnet
+* **Control Plane Subnet:** control-plane-subnet
+* **Worker Node Subne**t: worker-node-subnet
+<img width="885" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/daab07de-1b4b-4ac7-9042-53fad374fda0">
+
+* **Network Security Group (NSG)**: aks-nsg
+Within the NSG, two inbound rules inbound rules were defined: one to allow traffic to the kube-apiserver (named kube-apiserver-rule) and one to allow inbound SSH traffic (named ssh-rule).
+<img width="579" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/0e6af5e8-7277-4bcf-a375-c13a9aecc12e">
+
+
+## **Defining the Networking Module Output Variables**
+Within the network-module, output.tf file was created to define the following output variables: 
+* **A vnet_id variable** that will store the ID of the previously created VNet. 
+* **A control_plane_subnet_id** variable that will hold the ID of the control plane subnet within the VNet.
+* **A worker_node_subnet_id variable** that will store the ID of the worker node subnet within the VNet. 
+* **A networking_resource_group_name variable** that will provide the name of the Azure Resource Group where the networking resources were provisioned in. 
+* **A aks_nsg_id variable** that will store the ID of the Network Security Group (NSG).
+<img width="674" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/76974611-b974-4ca0-b91d-eea3af30d743">
+
+
+
+
