@@ -66,8 +66,7 @@ Within the networking module's main.tf configuration file, the following network
 
 * **Network Security Group (NSG)**: aks-nsg
 Within the NSG, two inbound rules inbound rules were defined: one to allow traffic to the kube-apiserver (named kube-apiserver-rule) and one to allow inbound SSH traffic (named ssh-rule).
-<img width="579" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/0e6af5e8-7277-4bcf-a375-c13a9aecc12e">
-
+<img width="960" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/3963304f-6810-4f00-892d-d712d3afa5b4">
 
 ## **Defining the Networking Module Output Variables**
 Within the network-module, output.tf file was created to define the following output variables: 
@@ -76,7 +75,7 @@ Within the network-module, output.tf file was created to define the following ou
 * **A worker_node_subnet_id variable** that will store the ID of the worker node subnet within the VNet. 
 * **A networking_resource_group_name variable** that will provide the name of the Azure Resource Group where the networking resources were provisioned in. 
 * **A aks_nsg_id variable** that will store the ID of the Network Security Group (NSG).
-<img width="674" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/76974611-b974-4ca0-b91d-eea3af30d743">
+<img width="638" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/31974f82-8f51-4865-b9e3-42677148ec3a">
 
 
 
