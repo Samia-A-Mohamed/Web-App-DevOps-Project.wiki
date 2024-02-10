@@ -77,6 +77,34 @@ Within the network-module, output.tf file was created to define the following ou
 * **A aks_nsg_id variable** that will store the ID of the Network Security Group (NSG).
 <img width="638" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/31974f82-8f51-4865-b9e3-42677148ec3a">
 
+This networking module was then initialised by running terraform init command. 
+
+## **Defining the AKS Cluster Module Input Variables**
+Within the aks-cluster module, the following input variables are defined: 
+* **A aks_cluster_name variable** that represents the name of the AKS cluster
+* **A cluster_location variable** that specifies the Azure region where the AKS cluster will be deployed to
+* **A dns_prefix variable** that defines the DNS prefix of cluster
+* **A kubernetes_version variable** that specifies which Kubernetes version the cluster will use
+* **A service_principal_client_id variable** that provides the Client ID for the service principal associated with the cluster
+* **A service_principal_secret variable** that supplies the Client Secret for the service principal
+<img width="742" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/cc26a11c-d59a-4369-8c71-7ade966834c4">
+
+## **Defining AKS Cluster Resources**
+In the main.tf file within the aks-cluster module, resources were defined which included creating the AKS cluster, specifying the node pool and the service principal. This was done by using the input variables as arguments. 
+
+<img width="705" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8525abd0-51fe-4344-a799-86bbf72a28b7">
+
+## **Defining the AKS Cluster Module Output Variables**
+Within the outputs.tf file in the aks-cluster module, the following output variables are defined: 
+* **A aks_cluster_name variable** that will store the name of the provisioned cluster
+* **A aks_cluster_id variable** that will store the ID of the cluster
+* **A aks_kubeconfig variable** that will capture the Kubernetes configuration file of the cluster. 
+
+<img width="943" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/a4824caf-8323-4a82-b8b5-eb8df5a8fbc7">
+
+This aks-cluster module was then initialised by running terraform init command. 
+
+
 
 
 
