@@ -54,7 +54,7 @@ Inside the networking module directory, the following input variables were defin
 * **A resource_group_name** variable that will represent the name of the Azure Resource Group where the networking resources will be deployed in. 
 * **A location variable** that specifies the Azure region where the networking resources will be deployed to. 
 * **A vnet_address_space variable** that specifies the address space for the Virtual Network (VNet)
-<img width="916" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e6b68e63-ec6e-4a43-bb5d-8a417e47c3ed">
+<img width="517" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8723e147-4d7d-478a-86f3-00af90a3e11f">
 
 ## **Defining Networking Resources and NSG rules**
 Within the networking module's main.tf configuration file, the following networking resources for an AKS cluster are defined: 
@@ -62,11 +62,11 @@ Within the networking module's main.tf configuration file, the following network
 * **Virtual Network (VNet):** aks-vnet
 * **Control Plane Subnet:** control-plane-subnet
 * **Worker Node Subne**t: worker-node-subnet
-<img width="885" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/daab07de-1b4b-4ac7-9042-53fad374fda0">
+<img width="628" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/684ebb91-721c-4197-9aef-8306782c6c2d">
 
 * **Network Security Group (NSG)**: aks-nsg
 Within the NSG, two inbound rules inbound rules were defined: one to allow traffic to the kube-apiserver (named kube-apiserver-rule) and one to allow inbound SSH traffic (named ssh-rule).
-<img width="960" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/3963304f-6810-4f00-892d-d712d3afa5b4">
+<img width="738" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e2c2e3cf-2fc8-4c25-96f4-c33d7ae1e478">
 
 ## **Defining the Networking Module Output Variables**
 Within the network-module, output.tf file was created to define the following output variables: 
@@ -75,7 +75,7 @@ Within the network-module, output.tf file was created to define the following ou
 * **A worker_node_subnet_id variable** that will store the ID of the worker node subnet within the VNet. 
 * **A networking_resource_group_name variable** that will provide the name of the Azure Resource Group where the networking resources were provisioned in. 
 * **A aks_nsg_id variable** that will store the ID of the Network Security Group (NSG).
-<img width="638" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/31974f82-8f51-4865-b9e3-42677148ec3a">
+<img width="651" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/c1261b73-5d26-429f-8f51-9bb5339a5cdf">
 
 This networking module was then initialised by running terraform init command. 
 
