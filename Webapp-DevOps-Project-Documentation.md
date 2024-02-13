@@ -43,7 +43,7 @@ But if you are on other Linux OS or windows, you can simply run  **_docker run -
 
 <img width="1085" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/13b96ae5-3205-4434-ad22-8ebe08f591d5">
 
-# **Defining Networking Services with IaC**
+# **Defining Networking Services and AKS Cluster with IaC**
 I have been tasked to deploy the containerized application onto a Kubernetes Cluster to ensure application scalability. To to this, I have chosen to implement infrastructure as code using Terraform. 
 
 ## **Creating a Terraform Project and Module**
@@ -54,7 +54,8 @@ Inside the networking module directory, the following input variables were defin
 * **A resource_group_name** variable that will represent the name of the Azure Resource Group where the networking resources will be deployed in. 
 * **A location variable** that specifies the Azure region where the networking resources will be deployed to. 
 * **A vnet_address_space variable** that specifies the address space for the Virtual Network (VNet)
-<img width="517" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8723e147-4d7d-478a-86f3-00af90a3e11f">
+<img width="627" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/465d40ad-7496-4ed2-bf5e-0a0704867ffb">
+
 
 ## **Defining Networking Resources and NSG rules**
 Within the networking module's main.tf configuration file, the following networking resources for an AKS cluster are defined: 
@@ -62,11 +63,13 @@ Within the networking module's main.tf configuration file, the following network
 * **Virtual Network (VNet):** aks-vnet
 * **Control Plane Subnet:** control-plane-subnet
 * **Worker Node Subne**t: worker-node-subnet
-<img width="628" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/684ebb91-721c-4197-9aef-8306782c6c2d">
+<img width="671" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/be5c4295-90de-4281-93c5-fa07627764e1">
+
 
 * **Network Security Group (NSG)**: aks-nsg
 Within the NSG, two inbound rules inbound rules were defined: one to allow traffic to the kube-apiserver (named kube-apiserver-rule) and one to allow inbound SSH traffic (named ssh-rule).
-<img width="738" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e2c2e3cf-2fc8-4c25-96f4-c33d7ae1e478">
+<img width="731" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/70372c6b-57bb-4c70-a526-0fe2c8584a19">
+
 
 ## **Defining the Networking Module Output Variables**
 Within the network-module, output.tf file was created to define the following output variables: 
@@ -87,12 +90,14 @@ Within the aks-cluster module, the following input variables are defined:
 * **A kubernetes_version variable** that specifies which Kubernetes version the cluster will use
 * **A service_principal_client_id variable** that provides the Client ID for the service principal associated with the cluster
 * **A service_principal_secret variable** that supplies the Client Secret for the service principal
-<img width="742" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/cc26a11c-d59a-4369-8c71-7ade966834c4">
+<img width="649" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/a1f0b9b4-5ce8-4733-a733-21b33a29eb0b">
+
 
 ## **Defining AKS Cluster Resources**
 In the main.tf file within the aks-cluster module, resources were defined which included creating the AKS cluster, specifying the node pool and the service principal. This was done by using the input variables as arguments. 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e6c552fa-e392-4713-a96f-d34b16341ccb)
 
-<img width="705" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8525abd0-51fe-4344-a799-86bbf72a28b7">
+
 
 ## **Defining the AKS Cluster Module Output Variables**
 Within the outputs.tf file in the aks-cluster module, the following output variables are defined: 
@@ -100,9 +105,35 @@ Within the outputs.tf file in the aks-cluster module, the following output varia
 * **A aks_cluster_id variable** that will store the ID of the cluster
 * **A aks_kubeconfig variable** that will capture the Kubernetes configuration file of the cluster. 
 
-<img width="943" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/a4824caf-8323-4a82-b8b5-eb8df5a8fbc7">
+<img width="664" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/a5f2d00a-72d8-4f81-bffd-2c29ea01db52">
 
 This aks-cluster module was then initialised by running terraform init command. 
+
+# **Creating an AKS Cluster with IaC**
+In the project's main directory called aks-terraform, a main.tf configuration file was created. Within this file, the Azure provider block  is defined to enable authentication to Azure using a personal service principal credentials. The input variables for the client_id and client_secret arguments are defined in a variables.tf file. 
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/2718f662-36b2-452d-9f3d-c7d409b4d3db)
+
+<img width="416" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/637ac888-a3dc-460e-9195-ba83df7c470b">
+
+To use these variables securely, in a text editor in a command line, .zshrc file is opened and these lines were added: 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/b5db2fa5-ea55-4be7-a4a6-167173e48675)
+
+After provisioning the provider block, the networking and aks-cluster modules are integrated in the project's main configuration file:
+<img width="593" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/fe394769-9b84-41e0-8207-b6f9dc554b2e">
+
+Within the main project directory, the Terraform project is initialised by running terraform init command. Afterwards, terraform apply is run to initiate the creation of the defined infrastructure, including the networking resources and AKS cluster. The resultant state file is added to .gitignore to avoid exposing any secrets.
+
+<img width="930" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/7a815993-df4e-471b-af84-032e8c8677df">
+
+<img width="1044" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/15c146cc-0fcb-4e8a-bf63-835b81e6bc4a">
+
+<img width="795" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/86ff72aa-f1a9-4a02-8008-bc497b0eae68">
+
+
+
+
+
 
 
 
