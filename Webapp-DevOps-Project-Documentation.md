@@ -120,6 +120,7 @@ To use these variables securely, in a text editor in a command line, .zshrc file
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/b5db2fa5-ea55-4be7-a4a6-167173e48675)
 
 After provisioning the provider block, the networking and aks-cluster modules are integrated in the project's main configuration file:
+
 <img width="593" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/fe394769-9b84-41e0-8207-b6f9dc554b2e">
 
 Within the main project directory, the Terraform project is initialised by running terraform init command. Afterwards, terraform apply is run to initiate the creation of the defined infrastructure, including the networking resources and AKS cluster. The resultant state file is added to .gitignore to avoid exposing any secrets.
