@@ -132,6 +132,53 @@ Within the main project directory, the Terraform project is initialised by runni
 <img width="795" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/86ff72aa-f1a9-4a02-8008-bc497b0eae68">
 
 
+# **Kubernetes Deployment to AKS**
+With the necessary infrastructure in place, the next step is to proceed with the deployment of the containerised application to the AKS cluster. 
+
+## **Deployment and Service Manifests**
+Firstly, a Kubernetes manifest file, named application-manifest.yaml is created. Inside this file, the necessary Deployment resource was defined, which deploys your containerized web application onto the Terraform-provisioned AKS cluster and contains the following necessary information: 
+* **Deployment named flask-app-deployment** that acts as a central reference for managing the containerized application
+* **replicas** set to maintain two identical replicas of this application
+* **selector** section helps the Deployment identify and manage Pods with the label app:flask-app
+* **template** section describes how the Pods should look. The label app:flask-app is assigned to Pods created by this template. Inside the template, there's a container definition named flask-app-container. It uses the Docker image version 1.0 and exposes port 5001 for the application.
+* **strategy** the deployment strategy is set to RollingUpdate. This strategy ensures a smooth transition during updates. Specifically, it allows at most one old Pod to be unavailable at a time (maxUnavailable: 1) and limits the number of new Pods added simultaneously to one (maxSurge: 1).
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/b13f7e61-dded-4555-8698-aed7dfb4eb19)
+ 
+After this, the necessary Service resource was defined within the same manifest file to facilitate internal communication within the AKS cluster. This included the following information:
+* **service named flask-app-service:** this service is configured to direct traffic to Pods labeled with app: flask-app.
+* **ports:** when services within the cluster want to communicate with this application, they can use the service's cluster IP address and port 5001, as defined in targetPort.
+* **service type:** set to ClusterIP, designating it as an internal service within the AKS cluster
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8b27b039-bfe1-4d56-a425-26452b2c1979)
+
+## **Deploying Kubernetes manifest to AKS**
+Before deploying the Kubernetes manifests to AKS cluster, the current Kubernetes context is set to the correct cluster (Terraform-provisioned AKS cluster). The context specifies the cluster and user details for the AKS cluster, ensuring the deployment occurs in the intended environment. To do this, the following commands were run: 
+_**kubectl config get-contexts**_ to check the available Kubernetes contexts and _**kubectl config use-context terraform-aks-cluster**_ to switch to the correct Terraform context.
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/17849391-4833-437f-947d-822a56f7ed07)
+
+So now by operating in the AKS context, deployment can proceed. This was done by applying the manifest file using _**kubectl apply -f application-manifest.yaml**_ which showed the deployment and service resources running. 
+
+To test and validate the application after deployment, various kubectl commands were run. 
+_**kubectl describe deployment**_ shows that the correct number of pods were running at a time (two identical pods running at a time).
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/443c1ff2-2f30-442d-8f9c-b11b0929e184)
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e3a4a39e-706c-43af-907c-eef000f0eeca)
+
+_**kubectl describe services**_ command shows that Cluster IP is deployed to the AKS cluster with their specified ports. 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/9a0a28cd-a95c-4072-88fc-686046bd3c2a)
+
+Once the health of pods and services were inspected, port forwarding was initiated to access the deployment locally by running _**kubectl port-forward <pod-name> 5001:5001**_ command.
+
+<img width="1052" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/f86ec5b3-2cb1-4f57-b677-15295d33c651">
+
+With port forwarding in place, the web application hosted within the AKS cluster was be accessed locally at http://127.0.0.1:5001 and the functionality of AddOrder was accessible. 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/3fdd3528-b183-4e90-9d73-0678459556ab)
+
+Additionally, to confirm the deployment has been successful on the Azure Portal, navigating to the Workloads section will show that the application was deployed with the specified number of pods running. 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/af7dd8d0-1e31-4b91-8df0-0ce13b5de66f)
+
+
+
+
 
 
 
