@@ -201,6 +201,19 @@ Afterwards, this service connection and the application manifest was used to fac
 The pipeline was saved and ran: 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/c967351d-416a-481b-bbf7-368a334236cc)
 
+<img width="1461" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/baed1043-6c9a-4d79-bf2c-68eeb4ad6530">
+
+The deployment of the application was validated and the application's behaviour was monitored using kubectl commands:
+<img width="930" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/525c1bfd-87b3-44f5-bc10-d08d5723f091">
+
+<img width="1176" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/14fb7411-0667-4c73-bb5b-655878f4ce92">
+
+Port-forward was initiated by using kubectl command to access the application locally and to validate the functionality of the deployment: 
+<img width="1044" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/a2210839-40c1-402d-b769-a11480238a4a">
+
+<img width="1342" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e34dac41-55e0-408f-a0ec-34af5e1560de">
+
+
 
 
 
