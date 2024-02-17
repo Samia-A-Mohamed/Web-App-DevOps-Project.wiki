@@ -176,6 +176,31 @@ With port forwarding in place, the web application hosted within the AKS cluster
 Additionally, to confirm the deployment has been successful on the Azure Portal, navigating to the Workloads section will show that the application was deployed with the specified number of pods running. 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/af7dd8d0-1e31-4b91-8df0-0ce13b5de66f)
 
+# **Creating a CI/Cd pipeline on Azure DevOps**
+Now that deployment of application to Kubernetes was successful, the next step is to create a CI/CD pipeline on Azure DevOps that will automate the containerisation and deployment process. 
+
+## **The Build Pipeline Setup**
+First, an Azure DevOps Project was created and configured using the source repository on Github and selecting the project that hosts the application code. As an initial configuration, starter template was selected. 
+A connection between Azure DevOps and the Docker Hub account where the application image is stored is needed to facilitate the seamless integration of the CI/CD pipeline with the Docker Hub container registry. To do this, a personal access token was created on Docker hub and an Azure DevOps service connection was created to utilize this token. From this, the configuration of the starter pipeline was modified to enable it to build and push a Docker image to Docker Hub. The pipeline was set to automatically run each time there is a push to the main branch of the application repository. 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e6d79f08-2f7e-4cfb-8a40-1b3e41c551a7)
+
+The pipeline was saved and ran: 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/f0f29384-b53f-4b5d-91fd-6bad95e56d03)
+
+The latest image was shown on Dockerhub to validate the creation of CI/CD pipeline - it created the Docker image of the latest version: 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8b1f23e2-5074-499e-8f27-b08f3004aab6)
+
+
+## **The Release Pipeline Setup**
+Now that the build pipeline was setup for the containerisation process, the release pipeline needed to be set up to automate the deployment process. To do this, an AKS service connection within Azure DevOps was configured using Azure Resource Manager. 
+<img width="809" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/3fbc4f13-b949-4925-a446-77a42e7fcb82">
+
+Afterwards, this service connection and the application manifest was used to facilitate the automatic deployment of the application to the AKS cluster. 
+<img width="736" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/67fecaf2-24eb-4acd-83c2-4986018d754b">
+
+The pipeline was saved and ran: 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/c967351d-416a-481b-bbf7-368a334236cc)
+
 
 
 
