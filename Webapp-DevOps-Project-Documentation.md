@@ -225,11 +225,18 @@ The --enable-managed-identity command allows the AKS cluster to use a Microsoft 
 
 Secondly, 
 Some permissions our Service Principal was added on Azure portal. The following three roles were assigned one by one: 
-**Monitoring Metrics Publisher:** Grants permission to publish monitoring metrics to Azure Monitor. 
-**Monitoring Contributor:** Grants broad permissions for monitoring and managing monitoring resources in Azure, including permissions to read and write monitoring settings, access monitoring data and manage monitoring resources
-**Log Analytics Contributor:** Grants permissions to read and write access to Log Analytics workspaces. Includes permissions to query and analyze log data stored in those workspaces.
+
+**Monitoring Metrics Publisher**
+**Monitoring Contributor**
+**Log Analytics Contributor**
+
 <img width="466" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/78b82b78-607e-4a9d-b1c0-a99575e18579">
 
+After container insights is configured and enabled, container Insights begins collecting data from your AKS cluster once activated but doesn't show historical data. For it to start collecting data, the cluster was restarted after logging in from the CLI: 
+
+<img width="1058" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/daec71c2-5b3e-4b49-bda1-671300f4ceab">
+
+<img width="1393" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/733aa68d-1155-4e62-9029-7aa284202f75">
 
 
 
