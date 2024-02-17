@@ -214,9 +214,21 @@ Port-forward was initiated by using kubectl command to access the application lo
 <img width="1342" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e34dac41-55e0-408f-a0ec-34af5e1560de">
 
 
+# **AKS Cluster Monitoring**
+Monitoring and alerting of the AKS cluster is needed to address any potential issues during and after the deployment of the application.
 
+## **Setting up Container Insight**
+A container insight was enabled to efficiently monitor the application performance and health of AKS cluster. This was done by writing the following command on CLI: 
+<img width="1177" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e2906bc4-2f62-4f11-8666-1f3f7e6f5fb9">
 
+The --enable-managed-identity command allows the AKS cluster to use a Microsoft Entra ID identity instead of the Service Principal to authenticate with Azure services. To collect advanced data and metrics from the cluster, using Container Insights, the cluster needs to have managed identity enabled.
 
+Secondly, 
+Some permissions our Service Principal was added on Azure portal. The following three roles were assigned one by one: 
+**Monitoring Metrics Publisher:** Grants permission to publish monitoring metrics to Azure Monitor. 
+**Monitoring Contributor:** Grants broad permissions for monitoring and managing monitoring resources in Azure, including permissions to read and write monitoring settings, access monitoring data and manage monitoring resources
+**Log Analytics Contributor:** Grants permissions to read and write access to Log Analytics workspaces. Includes permissions to query and analyze log data stored in those workspaces.
+<img width="466" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/78b82b78-607e-4a9d-b1c0-a99575e18579">
 
 
 
