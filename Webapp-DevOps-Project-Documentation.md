@@ -272,4 +272,21 @@ These alert rules were adjusted to trigger when they exceed 80%. CPU and memory 
 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/385793c8-9257-468a-8b92-391a22d7473d)
 
+# **AKS Integration with Azure Key Vault for Secrets Management** 
+Currently, the credentials for establishing a connection with the Azure SQL Database are hardcoded within the application code. Therefore implementing a solution to securely store and retrieve the database credentials is essential to handling sensitive information.   
+
+## **Creating a Key Vault and Secrets** 
+A Key Vault was created for the process of securing the application code where the sensitive information is securely stored. Key Vault Adminstrator role was assigned to Microsoft Entra ID user to grant the necessary permissions for managing secrets within the Key Vault. 
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/8974911d-2511-484e-b2be-495a9b1836c5)
+
+Within this Key Vault, the following secrets were configured to connect to the backend database: 
+**1.Server Name**
+**2.Server Username**
+**3.Server Password**
+**4.Database Name**
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/fc1ce72e-38b5-42d8-a2f7-a247b264a4ab)
+
+
 
