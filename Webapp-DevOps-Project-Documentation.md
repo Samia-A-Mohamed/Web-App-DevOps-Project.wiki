@@ -257,6 +257,19 @@ After these were set up, they were saved and pinned to the dashboard for further
 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/f982f7cb-2ae1-402f-84f4-5627d073339a)
 
+## **Configuring Alarms and Alert Rules**
 
+An alert rule to trigger an alarm when the used disk percentage in the AKS cluster exceeds 90% was set up. 
+The alert checks every 5 minutes and have a loopback period of 15 minutes, and the alert was configured to send notifications to my email address. 
+
+<img width="1023" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/83e77577-c823-4864-ac5f-62e2f4257430">
+
+By Default, the resource group has the alert rules for CPU usage and memory working set percentage were already in place. 
+
+<img width="1461" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/680c6caa-d494-4e62-bae2-5eb6e08ff498">
+
+These alert rules were adjusted to trigger when they exceed 80%. CPU and memory are critical resources in the AKS cluster. When they are heavily utilized, it can lead to decreased application performance. By setting alert rules to trigger at 80%, it ensures that notifications are sent when these resources are approaching critical levels.
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/385793c8-9257-468a-8b92-391a22d7473d)
 
 
