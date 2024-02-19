@@ -288,5 +288,20 @@ Within this Key Vault, the following secrets were configured to connect to the b
 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/fc1ce72e-38b5-42d8-a2f7-a247b264a4ab)
 
+## **Enabling Managed Identity for AKS and Assigning Permissions**
+Managed Identity for the AKS cluster was enabled to allow it authenticate and interact securely with the Key Vault without exposing credentials. To do this, the following command was ran on Azure CLI after logging in: **_az aks update --resource-group (resource-group) --name (aks-cluster-name) --enable-managed-identity_**
 
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/4e05e626-dbc6-4148-9703-e26e4ce6e58b)
+
+The following command was executed to get information about the managed identity created for the AKS cluster: **_az aks show --resource-group (resource-group) --name (aks-cluster-name) --query identityProfile_**
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/3465e0ac-f1de-4982-9840-5a3aa11a3a0f)
+
+The clientID from this command was then used to execute the command to assign permissions to the managed identity: 
+
+<img width="1021" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/82442cea-cbf8-4b52-906c-483e87e0e559">
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/09d1eee9-0c99-4a26-93ef-4834aa70b218)
+
+Assigning the Key Vault Secrets Officer role to the managed identity associated with AKS, allows it to retrieve and manage secrets. 
 
