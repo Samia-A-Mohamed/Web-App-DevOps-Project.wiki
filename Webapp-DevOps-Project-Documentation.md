@@ -303,5 +303,51 @@ The clientID from this command was then used to execute the command to assign pe
 
 ![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/09d1eee9-0c99-4a26-93ef-4834aa70b218)
 
-Assigning the Key Vault Secrets Officer role to the managed identity associated with AKS, allows it to retrieve and manage secrets. 
+Assigning the Key Vault Secrets Officer role to the managed identity associated with AKS, allows it to retrieve and manage secrets.
+
+## **Updating the application code**  
+Integrating the Azure Identity and Azure Key Vault libraries into the Python application code facilitates communication with Azure Key Vault. 
+
+<img width="1059" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/aa23e957-8312-4af5-8bc4-e0c88f230a2a">
+
+<img width="467" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/64094676-4a9e-4327-877c-0ea277eb41ac">
+
+The requirements file for the application's Docker image was updated to include the newly required libraries.
+
+<img width="584" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/68948d6e-73d1-4536-8473-744e8df81f14">
+
+## **End-to-End Testing and Validation **
+Firstly, testing of the modified application to ensure seamless integration with Azure Key Vault was done locally. 
+This was done by kubectl commands: 
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/c87ee7d3-4a4e-40b1-982d-8d48d6121234)
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/efc1f2e3-1658-4902-9f6a-a23e0e459d87)
+
+Deployment of the modified application to the AKS cluster using the pre-established Azure DevOps CI/CD pipeline included the following steps: 
+1. Modifying azure-pipeline.yaml file for the building the new image 
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/011b0a32-2469-43d4-a8a2-7a3701282f51)
+
+
+2. Running the establish pipeline on Azure DevOps
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/ceb36a4a-c97a-435c-bde4-f37149c650dc)
+ 
+
+<img width="1155" alt="image" src="https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/48db6984-0bf1-447a-a85e-e954c2e0c0d1">
+
+3. Testing the functionality of the application using port forwarding 
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/5c49b173-ba1a-457f-aa73-b4c1163add9c)
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/eb8c13a1-8241-4f52-97fd-0c8ca8dd937d)
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/5e22ab49-3f40-4560-9aac-4725aeb1a3f2)
+
+![image](https://github.com/Samia-A-Mohamed/Web-App-DevOps-Project/assets/150970902/e09b43b8-9015-4624-9073-b807c282b547)
+
+
+
+
 
